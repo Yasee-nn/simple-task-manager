@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --main: #000000;
+    --secondary: #00000020;
+    --shade: #00000005;
+}
+
+body {
+    display: flex;
+}
+
+aside {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    width: 200px;
+    height: 100vh;
+    background-color: var(--shade);
+    border-right: 10px solid var(--main);
+    gap: 20px;
+}
+
+aside h1 {
+    padding: 5px 15px;
+    font-size: 1.5rem;
+    color: var(--main);
+    font-weight: lighter;
+}
+
+aside nav {
+    display: flex;
+    flex-direction: column;
+    margin-right: 15px;
+    gap: 10px;
+}
+
+aside nav a {
+    border-radius: 0 3px 3px 0;
+    text-decoration: none;
+    padding: 8px 15px;
+    font-size: .85rem;
+    font-weight: lighter;
+    color: var(--main);
+    transition: ease 0.5s;
+}
+
+aside nav a:hover {
+    background-color: var(--secondary);
+    transition: ease 0.5s;
+}
+
+.active,
+aside nav a:hover {
+    background-color: var(--secondary);
+}
+
+header {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    /* border-bottom: solid 1px var(--secondary); */
+}
+
+header button {
+    margin-left: auto;
+    border: none;
+    background-color: var(--secondary);
+    border-radius: 3px;
+    padding: 5px 15px 6px;
+    font-size: .85rem;
+    font-weight: lighter;
+    color: var(--main);
+    transition: ease 0.5s;
+    cursor: pointer;
+}
+
+header h1 {
+    font-size: 1.5rem;
+}
+
+main {
+    flex: 1;
+    height: 100vh;
+}
+
+
+.main-content>h1 {
+    font-size: 1rem;
+    font-weight: lighter;
+    padding: 10px 30px;
+}
+
+main footer {
+    margin-top: auto;
+}
+
+main footer p {
+    padding: 10px;
+    font-size: .85rem;
+    font-weight: lighter;
+}
+
+.task-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 30px;
+}
+
+.task {
+    display: flex;
+    gap: 5px;
+    width: 100%;
+}
+
+.task * {
+    background-color: var(--secondary);
+    padding: 8px 10px;
+    font-size: .85rem;
+    text-transform: capitalize;
+    width: 100%;
+    user-select: none;
+}
+
+.task *:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+.task *:last-child {
+    border-radius: 0 4px 4px 0;
+    color: #00000090;
+    cursor: pointer;
+}

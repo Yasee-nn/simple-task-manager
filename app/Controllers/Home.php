@@ -4,8 +4,36 @@ namespace App\Controllers;
 
 class Home extends BaseController
 {
-    public function index(): string
+    public function index()
     {
-        return view('welcome_message');
+        $data = [
+            [
+                'title' => 'learn python',
+                'desc' => 'learn python basic to advance.',
+                'status' => 'pending'
+
+            ],
+            [
+                'title' => 'learn dart',
+                'desc' => 'learn dart basic to advance.',
+                'status' => 'finished'
+
+            ],
+            [
+                'title' => 'learn java',
+                'desc' => 'learn java basic to advance.',
+                'status' => 'finished'
+
+            ],
+            [
+                'title' => 'learn rust',
+                'desc' => 'learn rust basic to advance.',
+                'status' => 'finished'
+
+            ]
+
+        ];
+
+        return view('home', ['tasks' => $data]);
     }
 }
