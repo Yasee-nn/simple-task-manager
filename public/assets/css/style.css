@@ -7,11 +7,14 @@
 
 :root {
     --main: #000000;
+    --color30: #00000030;
     --secondary: #00000020;
+    --color10: #00000010;
     --shade: #00000005;
 }
 
 body {
+    position: relative;
     display: flex;
 }
 
@@ -19,7 +22,7 @@ aside {
     display: flex;
     flex-shrink: 0;
     flex-direction: column;
-    width: 200px;
+    width: 220px;
     height: 100vh;
     background-color: var(--shade);
     border-right: 10px solid var(--main);
@@ -41,7 +44,9 @@ aside nav {
 }
 
 aside nav a {
-    border-radius: 0 3px 3px 0;
+    border-radius: 0 10px 10px 0;
+    border-bottom-right-radius: 1px solid;
+    corner-shape: squircle;
     text-decoration: none;
     padding: 8px 15px;
     font-size: .85rem;
@@ -55,9 +60,10 @@ aside nav a:hover {
     transition: ease 0.5s;
 }
 
-.active,
-aside nav a:hover {
+.sidenav.active {
     background-color: var(--secondary);
+    border: 1px solid var(--color30);
+    border-left: none;
 }
 
 header {
@@ -66,20 +72,23 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 10px 30px;
-    /* border-bottom: solid 1px var(--secondary); */
 }
 
 header button {
     margin-left: auto;
-    border: none;
+    border: solid var(--color30) 1px;
     background-color: var(--secondary);
-    border-radius: 3px;
-    padding: 5px 15px 6px;
-    font-size: .85rem;
+    border-radius: 10px;
+    corner-shape: squircle;
+    padding: 5px 15px 7px;
     font-weight: lighter;
-    color: var(--main);
-    transition: ease 0.5s;
+    transition: ease 0.4s;
     cursor: pointer;
+}
+
+header button:hover {
+    background-color: var(--color30);
+    transition: ease 0.4s;
 }
 
 header h1 {
@@ -108,6 +117,9 @@ main footer p {
     font-weight: lighter;
 }
 
+
+/* Home page */
+
 .task-container {
     display: flex;
     flex-direction: column;
@@ -120,10 +132,13 @@ main footer p {
     display: flex;
     gap: 5px;
     width: 100%;
+    border: solid var(--color30) 1px;
+    border-radius: 10px;
+    corner-shape: squircle;
 }
 
 .task * {
-    background-color: var(--secondary);
+    background-color: var(--color10);
     padding: 8px 10px;
     font-size: .85rem;
     text-transform: capitalize;
@@ -131,12 +146,151 @@ main footer p {
     user-select: none;
 }
 
+.task a{
+    text-decoration: none;
+    background: none;
+}
+
 .task *:first-child {
-    border-radius: 4px 0 0 4px;
+    border-radius: 10px 0 0 10px;
+    corner-shape: squircle;
 }
 
 .task *:last-child {
-    border-radius: 0 4px 4px 0;
-    color: #00000090;
+    border-radius: 0 10px 10px 0;
+    corner-shape: squircle;
+    color: #0000ff90;
     cursor: pointer;
+}
+
+/* Add task page */
+
+.addtask-form {
+    display: flex;
+    gap: 12px;
+    padding: 10px 30px;
+    flex-direction: column;
+}
+
+.addtask-form input,
+textarea {
+    padding: 6px 10px;
+    border-radius: 10px;
+    corner-shape: squircle;
+    outline: none;
+    border: solid 1px var(--color30);
+}
+
+.addtask-form input::placeholder,
+textarea::placeholder {
+    font-size: 13px;
+}
+
+.addtask-form button {
+    width: fit-content;
+    padding: 5px 15px 7px;
+    border: solid var(--color30) 1px;
+    background-color: var(--secondary);
+    border-radius: 10px;
+    corner-shape: squircle;
+    font-weight: lighter;
+    transition: ease 0.4s;
+    cursor: pointer;
+}
+
+.addtask-form button:hover {
+    background-color: var(--color30);
+    transition: ease 0.4s;
+}
+
+#managetask {
+    display: none;
+    position: absolute;
+    inset: 0;
+    background-color: var(--color30);
+    backdrop-filter: blur(50px);
+}
+
+#managetask:target{
+    display: flex;
+}
+
+.managetask-form {
+    display: flex;
+    background-color: white;
+    border-radius: 30px;
+    corner-shape: squircle;
+    margin: auto;
+    width: 500px;
+    gap: 12px;
+    padding: 30px;
+    flex-direction: column;
+}
+
+.titlebar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.titlebar h1 {
+    font-size: 1rem;
+    font-weight: lighter;
+}
+
+.titlebar a {
+    display: flex;
+    font-size: .70rem;
+    text-decoration: none;
+    width: fit-content;
+    padding: 1px 10px 2px;
+    border: solid var(--color30) 1px;
+    background-color: var(--secondary);
+    border-radius: 10px;
+    corner-shape: squircle;
+    font-weight: lighter;
+    transition: ease 0.4s;
+    cursor: pointer;
+}
+
+.titlebar a:hover {
+    background-color: var(--color30);
+    transition: ease 0.4s;
+}
+
+.managetask-form input,
+textarea,
+select {
+    padding: 6px 10px;
+    border-radius: 10px;
+    corner-shape: squircle;
+    outline: none;
+    border: solid 1px var(--color30);
+}
+
+.managetask-form .bottomsec {
+    display: flex;
+    gap: 10px;
+}
+
+.managetask-form .bottomsec select {
+    width: 100%;
+}
+
+.managetask-form button {
+    width: 100px;
+    padding: 5px 15px 7px;
+    border: solid var(--color30) 1px;
+    background-color: var(--secondary);
+    border-radius: 10px;
+    corner-shape: squircle;
+    font-weight: lighter;
+    transition: ease 0.4s;
+    cursor: pointer;
+}
+
+.managetask-form button:hover {
+    background-color: var(--color30);
+    transition: ease 0.4s;
 }
