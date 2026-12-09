@@ -20,18 +20,18 @@ Taskly
             <h1 class="task-title"><?= esc($task['title']) ?></h1>
             <p class="task-desc"><?= esc($task['desc']) ?></p>
             <p class="task-status"><?= esc($task['status']) ?></p>
-            <p class="task-manage-btn"><a href="#managetask">Manage</a></p>
+            <button type="button" onclick="showModal()">Manage</button>
         </div>
 
     <?php endforeach; ?>
 
 </div>
 
-<div id="managetask" class="managetask">
+<div class="managetask" onclick="hideModal()">
     <form class="managetask-form">
         <div class="titlebar">
             <h1>Manage Task</h1>
-            <a href="#">Close</a>
+            <button type="button" onclick="hideModal()">Close</button>
         </div>
         <input type="text" placeholder="Task title" name="title" id="">
         <textarea name="desc" placeholder="Task description" id=""></textarea>
@@ -47,5 +47,17 @@ Taskly
     </form>
 
 </div>
+
+<script>
+    const modal = document.querySelector('.managetask');
+
+    const showModal = () => {
+        modal.classList.add('active');
+    }
+
+    const hideModal = () => {
+        modal.classList.remove('active');
+    }
+</script>
 
 <?= $this->endSection() ?>

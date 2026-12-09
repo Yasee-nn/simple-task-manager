@@ -1,4 +1,8 @@
 <header>
-    <h1>Hello John !</h1>
-    <button type="button"> Logout</button>
+    <h1>Hello <?= session()->get('name') ?>!</h1>
+    <form action="/logout" method="POST">
+        <?= csrf_field() ?>
+        <button type="submit"> Logout</button>
+    </form>
+
 </header>

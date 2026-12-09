@@ -34,6 +34,10 @@ class HomeController extends BaseController
 
         ];
 
+        if (!session()->has('user_id') && session()->get('logged_in') == !true) {
+            return redirect()->to('/login');
+        }
+
         return view('home', ['tasks' => $data]);
     }
 }
