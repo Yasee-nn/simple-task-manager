@@ -2,41 +2,15 @@
 
 namespace App\Controllers;
 
+use App\Models\TasksModel;
+
 class HomeController extends BaseController
 {
     public function index()
     {
-        $data = [
-            [
-                'title' => 'learn python',
-                'desc' => 'learn python basic to advance.',
-                'status' => 'pending'
+        $model = new TasksModel();
 
-            ],
-            [
-                'title' => 'learn dart',
-                'desc' => 'learn dart basic to advance.',
-                'status' => 'finished'
-
-            ],
-            [
-                'title' => 'learn java',
-                'desc' => 'learn java basic to advance.',
-                'status' => 'finished'
-
-            ],
-            [
-                'title' => 'learn rust',
-                'desc' => 'learn rust basic to advance.',
-                'status' => 'finished'
-
-            ]
-
-        ];
-
-        if (!session()->has('user_id') && session()->get('logged_in') == !true) {
-            return redirect()->to('/login');
-        }
+        $data = $model->where('user_id', session()->get('user_id'))->orderBy('created_At','desc')->findAll();
 
         return view('home', ['tasks' => $data]);
     }

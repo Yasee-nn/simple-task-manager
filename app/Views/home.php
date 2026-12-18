@@ -1,6 +1,6 @@
 <?php
 
-/** @var array $tasks*/ ?>
+/** @var array $tasks */ ?>
 
 <?= $this->extend('layouts/main') ?>
 
@@ -14,50 +14,47 @@ Taskly
 
 <div class="task-container">
 
-    <?php foreach ($tasks as $task): ?>
+    <?php if (count($tasks) > 0): ?>
+        <?php foreach ($tasks as $task): ?>
 
-        <div class="task">
-            <h1 class="task-title"><?= esc($task['title']) ?></h1>
-            <p class="task-desc"><?= esc($task['desc']) ?></p>
-            <p class="task-status"><?= esc($task['status']) ?></p>
-            <button type="button" onclick="showModal()">Manage</button>
-        </div>
+            <div class="task">
+                <h1 class="task-title"><?= esc($task['title']) ?></h1>
+                <p class="task-desc"><?= esc($task['desc']) ?></p>
+                <p class="task-status"><?= esc($task['status']) ?></p>
+                <div>
+                    <button type="button" class="manage-task-btn" data-task="<?= esc(json_encode($task)) ?>">Manage</button> |
+                    <form action="/deletetask/<?= esc($task['id']) ?>" method="POST">
+                        <?= csrf_field() ?>
+                        <button type="submit" onclick="">Delete</button>
+                    </form>
+                </div>
+            </div>
 
-    <?php endforeach; ?>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p class="message">No tasks Available.</p>
+    <?php endif; ?>
 
 </div>
 
-<div class="managetask" onclick="hideModal()">
-    <form class="managetask-form">
+<div class="managetask-modal">
+    <form id="managetask-form" class="managetask-form" method="post">
+        <?= csrf_field() ?>
         <div class="titlebar">
             <h1>Manage Task</h1>
-            <button type="button" onclick="hideModal()">Close</button>
+            <button type="button" class="close-modal-btn">Close</button>
         </div>
-        <input type="text" placeholder="Task title" name="title" id="">
-        <textarea name="desc" placeholder="Task description" id=""></textarea>
+        <input type="text" placeholder="Task title" name="title" id="title">
+        <textarea name="desc" placeholder="Task description" id="desc"></textarea>
         <div class="bottomsec">
-            <select name="" id="">
-                <option value="">Select</option>
-                <option value="">Pending</option>
-                <option value="">Finished</option>
+            <select name="status" id="status">
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+                <option value="incompleted">Incompleted</option>
             </select>
             <button type="submit">Save</button>
         </div>
-
     </form>
-
 </div>
-
-<script>
-    const modal = document.querySelector('.managetask');
-
-    const showModal = () => {
-        modal.classList.add('active');
-    }
-
-    const hideModal = () => {
-        modal.classList.remove('active');
-    }
-</script>
 
 <?= $this->endSection() ?>

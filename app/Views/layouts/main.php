@@ -17,7 +17,7 @@
             <?= $this->renderSection('content'); ?>
         </section>
     </main>
-
+    <script src="<?= base_url('assets/js/index.js') ?>"></script>
 </body>
 
 </html>

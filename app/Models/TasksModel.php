@@ -13,6 +13,7 @@ class TasksModel extends Model
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
     protected $allowedFields    = [
+        'user_id',
         'title',
         'desc',
         'status'

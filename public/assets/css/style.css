@@ -129,6 +129,10 @@ main footer p {
     padding: 10px 30px;
 }
 
+.task-container .message {
+    font-weight: lighter;
+}
+
 .task {
     display: flex;
     gap: 5px;
@@ -142,7 +146,28 @@ main footer p {
     font-weight: 400;
 }
 
-.task * {
+.task div {
+    display: flex;
+    justify-content: space-around;
+}
+
+.task div button {
+    border: none;
+    padding: 0;
+    background: none;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.task div button:first-child {
+    color: #0000ff90;
+}
+
+.task div button:last-child {
+    color: #ff000090;
+}
+
+.task>* {
     background-color: var(--color10);
     padding: 8px 10px;
     font-size: .85rem;
@@ -150,6 +175,10 @@ main footer p {
     font-weight: lighter;
     width: 100%;
     user-select: none;
+}
+
+.task .task-desc{
+    line-clamp: 1;
 }
 
 .task *:first-child {
@@ -160,16 +189,13 @@ main footer p {
 .task *:last-child {
     border-radius: 0 10px 10px 0;
     corner-shape: squircle;
-    color: #0000ff90;
-    cursor: pointer;
-    border: none;
     font-weight: 400;
 }
 
 
 /* Home page manage task modal */
 
-.managetask {
+.managetask-modal {
     display: none;
     position: absolute;
     inset: 0;

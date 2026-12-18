@@ -87,8 +87,8 @@ class AuthController extends BaseController
             ];
 
             $rules = [
-                'email' => 'required|valid_email|max_length[100]',
-                'password' => 'required|min_length[8]|max_length[100]'
+                'email' => 'required|valid_email',
+                'password' => 'required'
             ];
 
             if (!$this->validateData($data, $rules)) {
@@ -116,7 +116,7 @@ class AuthController extends BaseController
                 "user_id" => $user['id'],
                 "name" => $user['name'],
                 "email" => $user['email'],
-                "logged_in" => true
+                "isLoggedIn" => true
             ]);
 
             return redirect()->to('/')
